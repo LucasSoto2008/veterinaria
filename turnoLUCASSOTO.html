@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veterinaria San Martín — Solicitar Turno</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; background: #f4f9f4; }
+        h1   { color: #2c7a3a; }
+        label { display: block; margin-top: 14px; font-weight: bold; }
+        input, select, textarea {
+            width: 100%; padding: 8px; margin-top: 4px;
+            border: 1px solid #aaa; border-radius: 4px; box-sizing: border-box;
+        }
+        button {
+            margin-top: 20px; padding: 10px 30px; background: #2c7a3a;
+            color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1rem;
+        }
+        button:hover { background: #235f2d; }
+    </style>
+    <link rel="stylesheet" href="">
+</head>
+<body>
+    <h1>🐾 Veterinaria San Martín</h1>
+    <h2>Solicitar Turno</h2>
+
+    <form action="procesar_turno.php" method="POST">
+
+        <label for="nombre_mascota">Nombre de la mascota *</label>
+        <input type="text" id="nombre_mascota" name="nombre_mascota" required>
+
+        <label for="especie">Especie *</label>
+        <select id="especie" name="especie" required>
+            <option value="">-- Seleccioná --</option>
+            <option value="perro">Perro</option>
+            <option value="gato">Gato</option>
+            <option value="conejo">Conejo</option>
+            <option value="reptil">Reptil</option>
+            <option value="ave">Ave</option>
+            <option value="otro">Otro</option>
+        </select>
+
+        <label for="edad">Edad (años) *</label>
+        <input type="number" id="edad" name="edad" required min="0" max="30">
+
+        <label for="peso">Peso (kg) *</label>
+        <input type="number" id="peso" name="peso" required min="0" step="0.1">
+
+        <label for="duenio">Nombre del dueño *</label>
+        <input type="text" id="duenio" name="duenio" required>
+
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="servicio">Servicio *</label>
+        <select id="servicio" name="servicio" required>
+            <option value="">-- Seleccioná --</option>
+            <option value="consulta">Consulta</option>
+            <option value="vacuna">Vacuna</option>
+            <option value="cirugia">Cirugía</option>
+            <option value="internacion">Internación</option>
+            <option value="peluqueria">Peluquería</option>
+        </select>
+
+        <label for="mensaje">Mensaje / observaciones</label>
+        <textarea id="mensaje" name="mensaje" rows="4"></textarea>
+
+        <button type="submit">Solicitar Turno</button>
+    </form>
+</body>
+</html>
